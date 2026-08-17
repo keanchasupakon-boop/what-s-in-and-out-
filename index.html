@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#16261b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="In & Out">
+<title>What's In and Out! — Kitchen Money Ledger</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAA8UlEQVR4nNVWwQ2DMAwMVWfop79KMECH6q/T9MdQDEClzsLDkkkdczkFAuLEJ5Fztu+SkObW3UNNXKqy75HgSsaNn4eZ6d4/ZmGDPUh5U+BMSCKGPRvmd0BSG7itOB2UsS8trL6LrESg/OfrGw+HvnXDjFB/HfDs7oxLQkmkXEPfyodzxMgfNGExgsiQSTB7ULx5XKgTqAOmQMGS4eHg21Tqil01JmtAYQIBEGqbXRQT8a4o5g7I+51BTJWRyKisHhgbAHaUKGykkiFxfjhrjnRa4hEHrVgodyF6VfBagZqQRGQrOCzzLlLUenitx/kfvxNsYGabEr5xcgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --market-green: #16261b;
+    --market-green-2: #1f3b2c;
+    --paper: #f2ead4;
+    --paper-2: #e9dfc2;
+    --ink: #221f18;
+    --stamp-green: #3f7d52;
+    --stamp-red: #c1452b;
+    --butter: #f0b93d;
+    --line: rgba(34,31,24,0.18);
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0) 0 0/22px 22px,
+      linear-gradient(180deg, var(--market-green) 0%, var(--market-green-2) 100%);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 32px 16px 80px;
+  }
+
+  a{ color:inherit; }
+
+  /* ---------- Header ---------- */
+  .header{
+    max-width: 980px;
+    margin: 0 auto 28px;
+    text-align:center;
+    color: var(--paper);
+  }
+  .header .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--butter);
+    margin: 0 0 10px;
+  }
+  .header h1{
+    font-family: 'Special Elite', cursive;
+    font-size: clamp(34px, 6vw, 56px);
+    margin: 0 0 10px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.25);
+  }
+  .header p{
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+    opacity: 0.8;
+    line-height: 1.5;
+  }
+  .save-status{
+    font-family:'Space Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--butter);
+    opacity: 0.75;
+    margin-top: 12px;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .balance-row{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .tag{
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+    border: 1px solid var(--paper-2);
+  }
+  .tag::before{
+    content:"";
+    position:absolute;
+    top: -7px; left: 50%;
+    width: 14px; height:14px;
+    background: var(--market-green-2);
+    border: 2px solid var(--paper);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+  .tag .label{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.6;
+    margin: 6px 0 8px;
+  }
+  .tag .value{
+    font-family:'Space Mono', monospace;
+    font-weight: 700;
+    font-size: clamp(18px, 3vw, 26px);
+  }
+  .tag.in .value{ color: var(--stamp-green); }
+  .tag.out .value{ color: var(--stamp-red); }
+  .tag.balance .value{ color: var(--ink); }
+
+  .grid{
+    display:grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+    align-items:start;
+  }
+  @media (max-width: 800px){
+    .grid{ grid-template-columns: 1fr; }
+    .balance-row{ grid-template-columns: 1fr; }
+  }
+
+  .card{
+    background: var(--paper);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 22px;
+    border: 1px solid var(--paper-2);
+  }
+  .card-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap: 10px;
+  }
+  .card h2{
+    font-family: 'Special Elite', cursive;
+    font-size: 19px;
+    margin: 0 0 4px;
+  }
+  .card .sub{
+    font-size: 12.5px;
+    opacity: 0.6;
+    margin: 0 0 18px;
+  }
+  .ghost-btn{
+    background:none;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family:'Space Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor:pointer;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .ghost-btn:hover{ background: var(--paper-2); }
+
+  /* ---------- Form ---------- */
+  .field{ margin-bottom: 16px; }
+  .field label{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.65;
+    margin-bottom: 6px;
+  }
+  .field input[type="text"],
+  .field input[type="number"],
+  .field input[type="date"]{
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px dashed var(--line);
+    border-radius: 6px;
+    background: #fffdf6;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .field input:focus{
+    outline: 2px solid var(--butter);
+    outline-offset: 1px;
+    border-style: solid;
+  }
+  .field .error{
+    font-size: 11.5px;
+    color: var(--stamp-red);
+    margin-top: 5px;
+    display:none;
+  }
+  .field.has-error input{ border-color: var(--stamp-red); border-style: solid; }
+  .field.has-error .error{ display:block; }
+
+  .type-toggle{
+    display:flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .type-toggle button{
+    flex:1;
+    padding: 10px 8px;
+    border-radius: 6px;
+    border: 2px solid var(--line);
+    background: transparent;
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor:pointer;
+    color: var(--ink);
+    transition: transform 0.12s ease;
+  }
+  .type-toggle button:hover{ transform: translateY(-1px); }
+  .type-toggle button.active.in{ background: var(--stamp-green); border-color: var(--stamp-green); color:#fff; }
+  .type-toggle button.active.out{ background: var(--stamp-red); border-color: var(--stamp-red); color:#fff; }
+
+  .cat-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .cat-btn{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: 4px;
+    padding: 10px 4px;
+    border-radius: 8px;
+    border: 1.5px solid var(--line);
+    background: #fffdf6;
+    cursor:pointer;
+    font-family:'Inter', sans-serif;
+    font-size: 10.5px;
+    line-height:1.2;
+    text-align:center;
+    color: var(--ink);
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .cat-btn .emoji{ font-size: 20px; }
+  .cat-btn:hover{ transform: translateY(-2px); }
+  .cat-btn.selected{
+    background: var(--butter);
+    border-color: var(--butter);
+    font-weight:600;
+  }
+
+  .editing-banner{
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    gap: 8px;
+    background: var(--butter);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .editing-banner.show{ display:flex; }
+  .editing-banner button{
+    background:none;
+    border:none;
+    text-decoration: underline;
+    cursor:pointer;
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+  }
+
+  .add-btn{
+    width:100%;
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 8px;
+    border: none;
+    background: var(--ink);
+    color: var(--paper);
+    font-family:'Special Elite', cursive;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    cursor:pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .add-btn:hover{ background:#000; transform: translateY(-1px); }
+  .add-btn:active{ transform: translateY(1px) scale(0.99); }
+
+  .hint{ font-size: 11.5px; opacity:0.55; margin-top:8px; text-align:center; }
+
+  /* ---------- Filters ---------- */
+  .filters{
+    display:flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .filters-row2{
+    display:flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .chip{
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    font-family:'Space Mono', monospace;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor:pointer;
+    color: var(--ink);
+  }
+  .chip.active{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .search-box{
+    flex: 1 1 160px;
+    min-width: 140px;
+  }
+  .search-box input{
+    width:100%;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    font-family:'Inter', sans-serif;
+    font-size: 12.5px;
+    background: #fffdf6;
+  }
+  .select-box select{
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    background: #fffdf6;
+    color: var(--ink);
+    cursor:pointer;
+  }
+
+  /* ---------- Receipt tape ---------- */
+  .receipt-wrap{
+    position: relative;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .receipt-wrap::before, .receipt-wrap::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; height:11px;
+    background-image:
+      linear-gradient(135deg, var(--market-green-2) 50%, transparent 50%),
+      linear-gradient(-135deg, var(--market-green-2) 50%, transparent 50%);
+    background-size: 16px 16px;
+    background-repeat: repeat-x;
+  }
+  .receipt-wrap::before{ top:-1px; background-position: 0 100%; }
+  .receipt-wrap::after{ bottom:-1px; background-position: 0 0%; transform: rotate(180deg); }
+
+  .receipt-list{
+    max-height: 480px;
+    overflow-y:auto;
+    padding: 4px 2px 4px 2px;
+  }
+  .receipt-line{
+    display:flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 4px;
+    border-bottom: 1px dashed var(--line);
+    animation: printIn 0.28s ease;
+  }
+  @keyframes printIn{
+    from{ opacity:0; transform: translateY(-6px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  .receipt-line .icon{ font-size: 18px; flex-shrink:0; }
+  .receipt-line .meta{ flex-shrink:0; max-width: 38%; }
+  .receipt-line .meta .name{
+    font-size: 13.5px;
+    font-weight:600;
+    line-height:1.25;
+  }
+  .receipt-line .meta .cat{
+    font-family:'Space Mono', monospace;
+    font-size: 10px;
+    opacity:0.55;
+    text-transform: uppercase;
+  }
+  .leader{
+    flex:1;
+    border-bottom: 1.5px dotted var(--line);
+    height:0;
+    margin-bottom: 5px;
+    min-width: 12px;
+  }
+  .receipt-line .amount{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size: 14px;
+    flex-shrink:0;
+  }
+  .receipt-line.in .amount{ color: var(--stamp-green); }
+  .receipt-line.out .amount{ color: var(--stamp-red); }
+
+  .stamp{
+    font-family:'Special Elite', cursive;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1.5px solid;
+    border-radius: 4px;
+    padding: 1px 6px;
+    transform: rotate(-6deg);
+    flex-shrink:0;
+  }
+  .stamp.in{ color: var(--stamp-green); border-color: var(--stamp-green); }
+  .stamp.out{ color: var(--stamp-red); border-color: var(--stamp-red); }
+
+  .line-actions{ display:flex; gap:2px; flex-shrink:0; }
+  .icon-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size: 13px;
+    opacity: 0.4;
+    padding: 3px 5px;
+  }
+  .icon-btn:hover{ opacity: 0.9; }
+
+  .empty-state{
+    text-align:center;
+    padding: 40px 10px;
+    opacity: 0.6;
+  }
+  .empty-state .emoji{ font-size: 34px; display:block; margin-bottom:8px; }
+  .empty-state p{ font-size: 13px; margin:0; }
+
+  /* ---------- Shelf breakdown ---------- */
+  .shelf-section{ margin-top: 22px; }
+  .shelf-cols{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 520px){ .shelf-cols{ grid-template-columns: 1fr; } }
+  .shelf-title{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    margin: 0 0 10px;
+  }
+  .shelf-row{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .shelf-row .emoji{ font-size:15px; flex-shrink:0; width:20px; text-align:center; }
+  .shelf-row .bar-track{
+    flex:1;
+    background: var(--paper-2);
+    border-radius: 4px;
+    height: 14px;
+    overflow:hidden;
+  }
+  .shelf-row .bar-fill{
+    height:100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+  .shelf-row.in .bar-fill{ background: var(--stamp-green); }
+  .shelf-row.out .bar-fill{ background: var(--stamp-red); }
+  .shelf-row .amt{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    flex-shrink:0;
+    width: 62px;
+    text-align:right;
+  }
+
+  footer{
+    max-width: 980px;
+    margin: 36px auto 0;
+    text-align:center;
+    color: var(--paper);
+    opacity: 0.45;
+    font-size: 11.5px;
+    font-family:'Space Mono', monospace;
+  }
+
+  ::-webkit-scrollbar{ width:8px; }
+  ::-webkit-scrollbar-thumb{ background: var(--paper-2); border-radius: 4px; }
+
+  /* ---------- Logo ---------- */
+  .logo-mark{
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display:block;
+    margin: 0 auto 14px;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(242,234,212,0.5);
+  }
+
+  /* ---------- Custom confirm modal (replaces window.confirm, which sandboxed previews block) ---------- */
+  .modal-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(10,15,10,0.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index: 1000;
+    padding: 20px;
+  }
+  .modal-overlay.show{ display:flex; }
+  .modal-box{
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 22px;
+    max-width: 340px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    border: 1px solid var(--paper-2);
+    animation: modalIn 0.18s ease;
+  }
+  @keyframes modalIn{
+    from{ opacity:0; transform: translateY(8px) scale(0.98); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+  .modal-box .modal-icon{ font-size: 26px; margin-bottom: 8px; display:block; }
+  .modal-box p{ font-size: 14px; line-height:1.5; margin: 0 0 18px; }
+  .modal-actions{ display:flex; gap: 10px; }
+  .modal-actions button{
+    flex:1;
+    padding: 11px;
+    border-radius: 7px;
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor:pointer;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+  }
+  .modal-actions .modal-confirm{
+    background: var(--stamp-red);
+    border-color: var(--stamp-red);
+    color:#fff;
+  }
+
+  /* ---------- Toast (replaces alert()) ---------- */
+  .toast{
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    box-shadow: var(--shadow);
+    z-index: 1100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- Responsive: tablets ---------- */
+  @media (max-width: 1024px) and (min-width: 801px){
+    .wrap{ padding: 0 4px; }
+  }
+
+  /* ---------- Responsive: phones ---------- */
+  @media (max-width: 480px){
+    body{ padding: 24px 10px 70px; padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+    .header h1{ font-size: 30px; }
+    .header p{ font-size: 13.5px; }
+    .card{ padding: 16px; }
+    .balance-row{ gap: 10px; }
+    .tag{ padding: 14px 12px; }
+    .tag .value{ font-size: 17px; }
+    .cat-grid{ grid-template-columns: repeat(2, 1fr); }
+    .card-head{ flex-wrap: wrap; gap: 10px; }
+    .card-head .ghost-btn{ width: 100%; }
+    .receipt-line{ flex-wrap: wrap; row-gap: 6px; }
+    .receipt-line .leader{ display:none; }
+    .receipt-line .meta{ max-width: 62%; }
+    .receipt-line .amount{ margin-left: auto; }
+    .filters, .filters-row2{ gap: 6px; }
+    .select-box select{ width: 100%; }
+    .filters-row2{ flex-direction: column; }
+    .modal-box{ padding: 18px; }
+  }
+
+  @media (max-width: 360px){
+    .cat-grid{ grid-template-columns: repeat(2, 1fr); }
+    .cat-btn{ font-size: 9.5px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <img class="logo-mark" src="data:image/png;base64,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" alt="What's In and Out! logo — a woven basket">
+    <p class="eyebrow">Est. today · your kitchen ledger</p>
+    <h1>What's In and Out!</h1>
+    <p>Track every baht the way you'd track your pantry — what comes in, what goes out, and what's left on the shelf.</p>
+    <p class="save-status" id="saveStatus">Connecting to Firebase...</p>
+  </div>
+
+  <div class="wrap">
+
+    <div class="balance-row">
+      <div class="tag in">
+        <div class="label">Total In</div>
+        <div class="value" id="totalIn">฿0.00</div>
+      </div>
+      <div class="tag balance">
+        <div class="label">Balance</div>
+        <div class="value" id="totalBalance">฿0.00</div>
+      </div>
+      <div class="tag out">
+        <div class="label">Total Out</div>
+        <div class="value" id="totalOut">฿0.00</div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- FORM -->
+      <div class="card">
+        <h2>New Ticket</h2>
+        <p class="sub">Stamp a new item into your ledger.</p>
+
+        <div class="editing-banner" id="editingBanner">
+          <span>✏️ Editing an entry</span>
+          <button type="button" id="cancelEditBtn">Cancel</button>
+        </div>
+
+        <div class="type-toggle">
+          <button type="button" id="btnTypeIn" class="in">↓ Money In</button>
+          <button type="button" id="btnTypeOut" class="out">↑ Money Out</button>
+        </div>
+
+        <div class="field" id="fieldName">
+          <label for="itemName">What is it?</label>
+          <input type="text" id="itemName" placeholder="e.g. Weekend market groceries">
+          <div class="error">Give this item a name.</div>
+        </div>
+
+        <div class="field" id="fieldAmount">
+          <label for="itemAmount">Amount (฿)</label>
+          <input type="number" id="itemAmount" min="0" step="0.01" placeholder="0.00">
+          <div class="error">Enter an amount greater than zero.</div>
+        </div>
+
+        <div class="field">
+          <label for="itemDate">Date</label>
+          <input type="date" id="itemDate">
+        </div>
+
+        <div class="field">
+          <label>Category</label>
+          <div class="cat-grid" id="catGrid"></div>
+        </div>
+
+        <button class="add-btn" id="addBtn">Stamp It In</button>
+        <p class="hint" id="formHint">Every entry gets its own little ink stamp below.</p>
+      </div>
+
+      <!-- LIST + SHELF -->
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>The Receipt Tape</h2>
+              <p class="sub">Everything that's gone in or out.</p>
+            </div>
+            <button class="ghost-btn" id="exportBtn">⭳ Export CSV</button>
+          </div>
+
+          <div class="filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="in">Money In</button>
+            <button class="chip" data-filter="out">Money Out</button>
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="Search items…">
+            </div>
+          </div>
+          <div class="filters-row2">
+            <div class="select-box">
+              <select id="categorySelect"><option value="all">All categories</option></select>
+            </div>
+            <div class="select-box">
+              <select id="sortSelect">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="amount-high">Amount: high to low</option>
+                <option value="amount-low">Amount: low to high</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="receipt-wrap">
+            <div class="receipt-list" id="receiptList"></div>
+          </div>
+        </div>
+
+        <div class="card shelf-section">
+          <h2>The Shelf</h2>
+          <p class="sub">Your biggest categories, in and out.</p>
+          <div class="shelf-cols">
+            <div>
+              <p class="shelf-title">Filling the pantry</p>
+              <div id="shelfIn"></div>
+            </div>
+            <div>
+              <p class="shelf-title">Leaving the pantry</p>
+              <div id="shelfOut"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>What's In and Out! — every item earns its stamp. · Created by SUKI</footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <span class="modal-icon" id="modalIcon">🧾</span>
+      <p id="modalMessage">Are you sure?</p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancel">Cancel</button>
+        <button type="button" class="modal-confirm" id="modalConfirm">Remove</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+  // ---------- Custom confirm / toast ----------
+  function showConfirm(message, confirmLabel){
+    return new Promise(resolve => {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalMessage').textContent = message;
+      const confirmBtn = document.getElementById('modalConfirm');
+      confirmBtn.textContent = confirmLabel || 'Remove';
+      overlay.classList.add('show');
+
+      function cleanup(result){
+        overlay.classList.remove('show');
+        confirmBtn.removeEventListener('click', onConfirm);
+        cancelBtn.removeEventListener('click', onCancel);
+        resolve(result);
+      }
+      function onConfirm(){ cleanup(true); }
+      function onCancel(){ cleanup(false); }
+      const cancelBtn = document.getElementById('modalCancel');
+      confirmBtn.addEventListener('click', onConfirm);
+      cancelBtn.addEventListener('click', onCancel);
+    });
+  }
+
+  let toastTimer = null;
+  function showToast(message){
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+</script>
+
+<!-- เปลี่ยนจาก <script> เดิมเป็น <script type="module"> เพื่อใช้งาน Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import { 
+    getFirestore, collection, onSnapshot, 
+    addDoc, deleteDoc, doc, updateDoc 
+  } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA_PYYg_zvvgTqbPMsFrwTv2xc6FQxCExA",
+    authDomain: "what-s-in-and-out.firebaseapp.com",
+    projectId: "what-s-in-and-out",
+    storageBucket: "what-s-in-and-out.firebasestorage.app",
+    messagingSenderId: "318041350346",
+    appId: "1:318041350346:web:394ddaa9992f110665d433",
+    measurementId: "G-Y95MG1DB6Q"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const transactionsRef = collection(db, "transactions");
+
+  const CATEGORIES = {
+    in: [
+      { id:'salary',    label:'Salary',     icon:'🧺' },
+      { id:'freelance',  label:'Freelance',  icon:'🍞' },
+      { id:'gift',       label:'Gift',       icon:'🎁' },
+      { id:'bonus',      label:'Bonus',      icon:'🍯' },
+      { id:'other-in',   label:'Other',      icon:'🥕' },
+    ],
+    out: [
+      { id:'groceries', label:'Groceries',        icon:'🛒' },
+      { id:'dining',    label:'Dining Out',        icon:'🍜' },
+      { id:'coffee',    label:'Coffee & Drinks',   icon:'☕' },
+      { id:'household', label:'Household',        icon:'🧻' },
+      { id:'bills',     label:'Bills & Utilities', icon:'🧾' },
+      { id:'transport', label:'Transport',         icon:'🛵' },
+      { id:'home',      label:'Rent & Home',       icon:'🏠' },
+      { id:'shopping',  label:'Shopping',          icon:'👕' },
+      { id:'other-out', label:'Other',             icon:'🍽️' },
+    ]
+  };
+
+  function findCategory(type, id){
+    return CATEGORIES[type].find(c => c.id === id) || CATEGORIES[type][CATEGORIES[type].length - 1];
+  }
+
+  let transactions = [];
+  let currentType = 'in';
+  let selectedCategory = 'salary';
+  let currentFilter = 'all';
+  let categoryFilter = 'all';
+  let sortOrder = 'newest';
+  let searchTerm = '';
+  let editingId = null;
+
+  const catGrid = document.getElementById('catGrid');
+  const btnTypeIn = document.getElementById('btnTypeIn');
+  const btnTypeOut = document.getElementById('btnTypeOut');
+  const itemDate = document.getElementById('itemDate');
+  const itemName = document.getElementById('itemName');
+  const itemAmount = document.getElementById('itemAmount');
+  const addBtn = document.getElementById('addBtn');
+  const formHint = document.getElementById('formHint');
+  const editingBanner = document.getElementById('editingBanner');
+  const saveStatus = document.getElementById('saveStatus');
+  itemDate.value = new Date().toISOString().slice(0,10);
+
+  function formatMoney(n){
+    return '฿' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // ---------- Live Updates ด้วย Firestore ----------
+  onSnapshot(transactionsRef, (snapshot) => {
+    transactions = [];
+    snapshot.forEach((document) => {
+      transactions.push({ id: document.id, ...document.data() });
+    });
+    
+    saveStatus.textContent = 'Live Synced with Firebase 🟢';
+    renderAll();
+  }, (error) => {
+    saveStatus.textContent = 'Connection Error 🔴';
+    console.error("Error listening to Firestore: ", error);
+  });
+
+  // ---------- Category select / type toggle ----------
+  function populateCategorySelect(){
+    const sel = document.getElementById('categorySelect');
+    sel.innerHTML = '<option value="all">All categories</option>';
+    const inGroup = document.createElement('optgroup');
+    inGroup.label = 'Money In';
+    CATEGORIES.in.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.icon + ' ' + c.label;
+      inGroup.appendChild(opt);
+    });
+    const outGroup = document.createElement('optgroup');
+    outGroup.label = 'Money Out';
+    CATEGORIES.out.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.icon + ' ' + c.label;
+      outGroup.appendChild(opt);
+    });
+    sel.appendChild(inGroup);
+    sel.appendChild(outGroup);
+  }
+
+  function setType(type){
+    currentType = type;
+    btnTypeIn.classList.toggle('active', type === 'in');
+    btnTypeOut.classList.toggle('active', type === 'out');
+    if (!editingId){
+      selectedCategory = CATEGORIES[type][0].id;
+    }
+    renderCatGrid();
+    updateAddBtnLabel();
+  }
+
+  function updateAddBtnLabel(){
+    if (editingId){
+      addBtn.textContent = 'Update Ticket';
+    } else {
+      addBtn.textContent = currentType === 'in' ? 'Stamp It In' : 'Stamp It Out';
+    }
+  }
+
+  function renderCatGrid(){
+    catGrid.innerHTML = '';
+    CATEGORIES[currentType].forEach(cat => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cat-btn' + (cat.id === selectedCategory ? ' selected' : '');
+      btn.innerHTML = `<span class="emoji">${cat.icon}</span><span>${cat.label}</span>`;
+      btn.addEventListener('click', () => {
+        selectedCategory = cat.id;
+        renderCatGrid();
+      });
+      catGrid.appendChild(btn);
+    });
+  }
+
+  btnTypeIn.addEventListener('click', () => setType('in'));
+  btnTypeOut.addEventListener('click', () => setType('out'));
+
+  // ---------- Add / Edit ----------
+  function clearErrors(){
+    document.getElementById('fieldName').classList.remove('has-error');
+    document.getElementById('fieldAmount').classList.remove('has-error');
+  }
+
+  addBtn.addEventListener('click', async () => {
+    clearErrors();
+    const name = itemName.value.trim();
+    const amount = parseFloat(itemAmount.value);
+    const date = itemDate.value || new Date().toISOString().slice(0,10);
+    let hasError = false;
+
+    if (!name){
+      document.getElementById('fieldName').classList.add('has-error');
+      hasError = true;
+    }
+    if (!amount || amount <= 0){
+      document.getElementById('fieldAmount').classList.add('has-error');
+      hasError = true;
+    }
+    if (hasError) return;
+
+    try {
+      if (editingId){
+        // อัปเดตข้อมูลเดิมบน Firebase
+        const docRef = doc(db, "transactions", editingId);
+        await updateDoc(docRef, {
+          name, amount, type: currentType, category: selectedCategory, date
+        });
+        stopEditing();
+        showToast(`Updated "${name}"`);
+      } else {
+        // เพิ่มข้อมูลใหม่บน Firebase
+        await addDoc(transactionsRef, {
+          name, 
+          amount, 
+          type: currentType, 
+          category: selectedCategory, 
+          date,
+          createdAt: Date.now() // เก็บเวลาเพื่อใช้ตอนจัดเรียง
+        });
+        showToast(`Stamped in "${name}"`);
+      }
+
+      itemName.value = '';
+      itemAmount.value = '';
+    } catch(e) {
+      console.error("Error saving to Firebase", e);
+      showToast("Error saving data");
+    }
+  });
+
+  function startEditing(t){
+    editingId = t.id;
+    setType(t.type);
+    selectedCategory = t.category;
+    renderCatGrid();
+    itemName.value = t.name;
+    itemAmount.value = t.amount;
+    itemDate.value = t.date;
+    editingBanner.classList.add('show');
+    formHint.textContent = 'Editing an existing entry — update the fields and press Update Ticket.';
+    updateAddBtnLabel();
+    itemName.focus();
+    window.scrollTo({ top: document.getElementById('fieldName').getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+  }
+
+  function stopEditing(){
+    editingId = null;
+    editingBanner.classList.remove('show');
+    formHint.textContent = 'Every entry gets its own little ink stamp below.';
+    clearErrors();
+    itemName.value = '';
+    itemAmount.value = '';
+    updateAddBtnLabel();
+  }
+
+  document.getElementById('cancelEditBtn').addEventListener('click', stopEditing);
+
+  // ---------- Delete ----------
+  async function deleteTransaction(id, name){
+    const ok = await showConfirm(`Remove "${name}" from your ledger? This can't be undone.`, 'Remove');
+    if (!ok) return;
+    
+    if (editingId === id) stopEditing();
+    
+    try {
+      await deleteDoc(doc(db, "transactions", id));
+      showToast(`Removed "${name}"`);
+    } catch(e) {
+      console.error("Error deleting document", e);
+    }
+  }
+
+  // ---------- Filters ----------
+  document.querySelectorAll('.chip[data-filter]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip[data-filter]').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      renderList();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchTerm = e.target.value.toLowerCase();
+    renderList();
+  });
+
+  document.getElementById('categorySelect').addEventListener('change', (e) => {
+    categoryFilter = e.target.value;
+    renderList();
+  });
+
+  document.getElementById('sortSelect').addEventListener('change', (e) => {
+    sortOrder = e.target.value;
+    renderList();
+  });
+
+  // ---------- Render ----------
+  function renderSummary(){
+    const totalIn = transactions.filter(t => t.type === 'in').reduce((s,t) => s + t.amount, 0);
+    const totalOut = transactions.filter(t => t.type === 'out').reduce((s,t) => s + t.amount, 0);
+    document.getElementById('totalIn').textContent = formatMoney(totalIn);
+    document.getElementById('totalOut').textContent = formatMoney(totalOut);
+    document.getElementById('totalBalance').textContent = formatMoney(totalIn - totalOut);
+  }
+
+  function getFilteredSorted(){
+    let filtered = transactions.slice();
+    if (currentFilter !== 'all') filtered = filtered.filter(t => t.type === currentFilter);
+    if (categoryFilter !== 'all') filtered = filtered.filter(t => t.category === categoryFilter);
+    if (searchTerm) filtered = filtered.filter(t => t.name.toLowerCase().includes(searchTerm));
+
+    switch(sortOrder){
+      case 'oldest':
+        // เรียงตามวันที่หรือเวลาที่สร้าง (createdAt)
+        filtered.sort((a,b) => (a.date||'').localeCompare(b.date||'') || (a.createdAt || 0) - (b.createdAt || 0));
+        break;
+      case 'amount-high':
+        filtered.sort((a,b) => b.amount - a.amount);
+        break;
+      case 'amount-low':
+        filtered.sort((a,b) => a.amount - b.amount);
+        break;
+      default:
+        // ใหม่ล่าสุด
+        filtered.sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.createdAt || 0) - (a.createdAt || 0));
+    }
+    return filtered;
+  }
+
+  function renderList(){
+    const list = document.getElementById('receiptList');
+    const filtered = getFilteredSorted();
+
+    if (filtered.length === 0){
+      list.innerHTML = `
+        <div class="empty-state">
+          <span class="emoji">🧾</span>
+          <p>${transactions.length === 0 ? 'No items on this tape yet. Stamp something in!' : 'Nothing matches these filters.'}</p>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = '';
+    filtered.forEach(t => {
+      const cat = findCategory(t.type, t.category);
+      const line = document.createElement('div');
+      line.className = 'receipt-line ' + t.type;
+      line.innerHTML = `
+        <span class="icon">${cat.icon}</span>
+        <span class="meta">
+          <div class="name">${escapeHtml(t.name)}</div>
+          <div class="cat">${cat.label} · ${t.date}</div>
+        </span>
+        <span class="leader"></span>
+        <span class="amount">${t.type === 'in' ? '+' : '-'}${formatMoney(t.amount)}</span>
+        <span class="stamp ${t.type}">${t.type === 'in' ? 'In' : 'Out'}</span>
+        <span class="line-actions">
+          <button class="icon-btn edit-btn" title="Edit" aria-label="Edit ${escapeHtml(t.name)}">✎</button>
+          <button class="icon-btn del-btn" title="Remove" aria-label="Remove ${escapeHtml(t.name)}">✕</button>
+        </span>
+      `;
+      line.querySelector('.edit-btn').addEventListener('click', () => startEditing(t));
+      line.querySelector('.del-btn').addEventListener('click', () => deleteTransaction(t.id, t.name));
+      list.appendChild(line);
+    });
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderShelf(){
+    renderShelfSide('in', document.getElementById('shelfIn'));
+    renderShelfSide('out', document.getElementById('shelfOut'));
+  }
+
+  function renderShelfSide(type, container){
+    const totals = {};
+    transactions.filter(t => t.type === type).forEach(t => {
+      totals[t.category] = (totals[t.category] || 0) + t.amount;
+    });
+    const entries = Object.entries(totals).sort((a,b) => b[1]-a[1]).slice(0,5);
+
+    if (entries.length === 0){
+      container.innerHTML = `<p style="font-size:12px;opacity:0.5;">Nothing here yet.</p>`;
+      return;
+    }
+
+    const max = entries[0][1];
+    container.innerHTML = '';
+    entries.forEach(([catId, amount]) => {
+      const cat = findCategory(type, catId);
+      const row = document.createElement('div');
+      row.className = 'shelf-row ' + type;
+      const pct = Math.max(6, Math.round((amount / max) * 100));
+      row.innerHTML = `
+        <span class="emoji">${cat.icon}</span>
+        <span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span>
+        <span class="amt">${formatMoney(amount)}</span>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function renderAll(){
+    renderSummary();
+    renderList();
+    renderShelf();
+  }
+
+  // ---------- Export ----------
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    if (transactions.length === 0){
+      showToast('Nothing to export yet.');
+      return;
+    }
+    const rows = [['Date','Name','Type','Category','Amount']];
+    transactions.slice().sort((a,b) => (a.date||'').localeCompare(b.date||'')).forEach(t => {
+      const cat = findCategory(t.type, t.category);
+      rows.push([t.date, t.name, t.type, cat.label, t.amount.toFixed(2)]);
+    });
+    const csv = rows.map(r => r.map(field => `"${String(field).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'whats-in-and-out.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('CSV downloaded');
+  });
+
+  // รันคำสั่งตั้งค่าเริ่มต้น
+  populateCategorySelect();
+  setType('in');
+
+</script>
+</body>
+</html>
