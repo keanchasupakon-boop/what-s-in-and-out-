@@ -87,6 +87,30 @@
     margin: 0 auto;
   }
 
+  .currency-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--paper);
+  }
+  .currency-bar select {
+    background: var(--paper);
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+
   .balance-row{
     display:grid;
     grid-template-columns: repeat(3, 1fr);
@@ -100,6 +124,9 @@
     box-shadow: var(--shadow);
     position: relative;
     border: 1px solid var(--paper-2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
   .tag::before{
     content:"";
@@ -127,6 +154,14 @@
   .tag.in .value{ color: var(--stamp-green); }
   .tag.out .value{ color: var(--stamp-red); }
   .tag.balance .value{ color: var(--ink); }
+
+  .home-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+    opacity: 0.85;
+  }
 
   .grid{
     display:grid;
@@ -530,7 +565,7 @@
     border: 2px solid rgba(242,234,212,0.5);
   }
 
-  /* ---------- Custom confirm modal (replaces window.confirm, which sandboxed previews block) ---------- */
+  /* ---------- Custom confirm modal ---------- */
   .modal-overlay{
     position: fixed;
     inset: 0;
@@ -578,7 +613,7 @@
     color:#fff;
   }
 
-  /* ---------- Toast (replaces alert()) ---------- */
+  /* ---------- Toast ---------- */
   .toast{
     position: fixed;
     left: 50%;
@@ -600,12 +635,10 @@
   }
   .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
 
-  /* ---------- Responsive: tablets ---------- */
+  /* ---------- Responsive ---------- */
   @media (max-width: 1024px) and (min-width: 801px){
     .wrap{ padding: 0 4px; }
   }
-
-  /* ---------- Responsive: phones ---------- */
   @media (max-width: 480px){
     body{ padding: 24px 10px 70px; padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
     .header h1{ font-size: 30px; }
@@ -626,7 +659,6 @@
     .filters-row2{ flex-direction: column; }
     .modal-box{ padding: 18px; }
   }
-
   @media (max-width: 360px){
     .cat-grid{ grid-template-columns: repeat(2, 1fr); }
     .cat-btn{ font-size: 9.5px; }
@@ -644,19 +676,33 @@
   </div>
 
   <div class="wrap">
+    
+    <!-- CURRENCY SWITCHER -->
+    <div class="currency-bar">
+      <label for="displayCurrency">🌍 Active Currency:</label>
+      <select id="displayCurrency">
+        <option value="KRW" selected>🇰🇷 KRW (Won)</option>
+        <option value="THB">🇹🇭 THB (Baht)</option>
+        <option value="JPY">🇯🇵 JPY (Yen)</option>
+        <option value="USD">🇺🇸 USD (Dollar)</option>
+        <option value="EUR">🇪🇺 EUR (Euro)</option>
+      </select>
+    </div>
 
     <div class="balance-row">
       <div class="tag in">
         <div class="label">Total In</div>
-        <div class="value" id="totalIn">฿0.00</div>
+        <div class="value" id="totalIn">0.00</div>
       </div>
       <div class="tag balance">
         <div class="label">Balance</div>
-        <div class="value" id="totalBalance">฿0.00</div>
+        <div class="value" id="totalBalance">0.00</div>
+        <!-- HOME CURRENCY BOX -->
+        <div class="home-value" id="homeBalance">≈ ฿0.00 THB</div>
       </div>
       <div class="tag out">
         <div class="label">Total Out</div>
-        <div class="value" id="totalOut">฿0.00</div>
+        <div class="value" id="totalOut">0.00</div>
       </div>
     </div>
 
@@ -684,7 +730,7 @@
         </div>
 
         <div class="field" id="fieldAmount">
-          <label for="itemAmount">Amount (฿)</label>
+          <label for="itemAmount">Amount (<span id="amountCurrencySymbol">₩</span>)</label>
           <input type="number" id="itemAmount" min="0" step="0.01" placeholder="0.00">
           <div class="error">Enter an amount greater than zero.</div>
         </div>
@@ -775,7 +821,6 @@
   <div class="toast" id="toast"></div>
 
 <script>
-  // ---------- Custom confirm / toast ----------
   function showConfirm(message, confirmLabel){
     return new Promise(resolve => {
       const overlay = document.getElementById('modalOverlay');
@@ -808,7 +853,6 @@
   }
 </script>
 
-<!-- เปลี่ยนจาก <script> เดิมเป็น <script type="module"> เพื่อใช้งาน Firebase -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
   import { 
@@ -851,6 +895,51 @@
     ]
   };
 
+  // ---------- Currency & Exchange Rate State ----------
+  const HOME_CURRENCY = 'THB';
+  let currentCurrency = 'KRW'; // Defaults to Won
+  let exchangeRates = { THB: 1, KRW: 39.5, JPY: 4.2, USD: 0.029, EUR: 0.026 }; // Fallback rates
+
+  async function fetchRates() {
+    try {
+      // Free API endpoint fetching live THB base rates
+      const res = await fetch('https://open.er-api.com/v6/latest/THB');
+      const data = await res.json();
+      if(data && data.rates) {
+        exchangeRates = data.rates;
+        renderAll();
+      }
+    } catch (e) {
+      console.warn('Could not fetch live rates, using fallback.', e);
+    }
+  }
+  
+  // Initialize rates immediately
+  fetchRates();
+
+  function getSymbol(currency) {
+    const symbols = { THB: '฿', KRW: '₩', JPY: '¥', USD: '$', EUR: '€' };
+    return symbols[currency] || currency;
+  }
+
+  function formatMoney(n, currency) {
+    const decimals = ['KRW', 'JPY'].includes(currency) ? 0 : 2;
+    return getSymbol(currency) + n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+
+  function convertCurrency(amount, from, to) {
+    const amountInTHB = amount / (exchangeRates[from] || 1);
+    return amountInTHB * (exchangeRates[to] || 1);
+  }
+
+  document.getElementById('displayCurrency').addEventListener('change', (e) => {
+    currentCurrency = e.target.value;
+    document.getElementById('amountCurrencySymbol').textContent = getSymbol(currentCurrency);
+    updateAddBtnLabel();
+    renderAll();
+  });
+
+
   function findCategory(type, id){
     return CATEGORIES[type].find(c => c.id === id) || CATEGORIES[type][CATEGORIES[type].length - 1];
   }
@@ -876,11 +965,7 @@
   const saveStatus = document.getElementById('saveStatus');
   itemDate.value = new Date().toISOString().slice(0,10);
 
-  function formatMoney(n){
-    return '฿' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
 
-  // ---------- Live Updates ด้วย Firestore ----------
   onSnapshot(transactionsRef, (snapshot) => {
     transactions = [];
     snapshot.forEach((document) => {
@@ -894,7 +979,7 @@
     console.error("Error listening to Firestore: ", error);
   });
 
-  // ---------- Category select / type toggle ----------
+
   function populateCategorySelect(){
     const sel = document.getElementById('categorySelect');
     sel.innerHTML = '<option value="all">All categories</option>';
@@ -955,7 +1040,6 @@
   btnTypeIn.addEventListener('click', () => setType('in'));
   btnTypeOut.addEventListener('click', () => setType('out'));
 
-  // ---------- Add / Edit ----------
   function clearErrors(){
     document.getElementById('fieldName').classList.remove('has-error');
     document.getElementById('fieldAmount').classList.remove('has-error');
@@ -980,22 +1064,21 @@
 
     try {
       if (editingId){
-        // อัปเดตข้อมูลเดิมบน Firebase
         const docRef = doc(db, "transactions", editingId);
         await updateDoc(docRef, {
-          name, amount, type: currentType, category: selectedCategory, date
+          name, amount, type: currentType, category: selectedCategory, date, currency: currentCurrency
         });
         stopEditing();
         showToast(`Updated "${name}"`);
       } else {
-        // เพิ่มข้อมูลใหม่บน Firebase
         await addDoc(transactionsRef, {
           name, 
           amount, 
           type: currentType, 
           category: selectedCategory, 
           date,
-          createdAt: Date.now() // เก็บเวลาเพื่อใช้ตอนจัดเรียง
+          currency: currentCurrency, // Stores the currency along with the entry
+          createdAt: Date.now() 
         });
         showToast(`Stamped in "${name}"`);
       }
@@ -1012,6 +1095,13 @@
     editingId = t.id;
     setType(t.type);
     selectedCategory = t.category;
+    
+    // Automatically switch to the original transaction's currency when editing
+    const origCurrency = t.currency || 'THB';
+    document.getElementById('displayCurrency').value = origCurrency;
+    currentCurrency = origCurrency;
+    document.getElementById('amountCurrencySymbol').textContent = getSymbol(currentCurrency);
+
     renderCatGrid();
     itemName.value = t.name;
     itemAmount.value = t.amount;
@@ -1035,7 +1125,6 @@
 
   document.getElementById('cancelEditBtn').addEventListener('click', stopEditing);
 
-  // ---------- Delete ----------
   async function deleteTransaction(id, name){
     const ok = await showConfirm(`Remove "${name}" from your ledger? This can't be undone.`, 'Remove');
     if (!ok) return;
@@ -1050,7 +1139,6 @@
     }
   }
 
-  // ---------- Filters ----------
   document.querySelectorAll('.chip[data-filter]').forEach(chip => {
     chip.addEventListener('click', () => {
       document.querySelectorAll('.chip[data-filter]').forEach(c => c.classList.remove('active'));
@@ -1075,13 +1163,30 @@
     renderList();
   });
 
-  // ---------- Render ----------
+  // ---------- Updated Render functions using live rates ----------
   function renderSummary(){
-    const totalIn = transactions.filter(t => t.type === 'in').reduce((s,t) => s + t.amount, 0);
-    const totalOut = transactions.filter(t => t.type === 'out').reduce((s,t) => s + t.amount, 0);
-    document.getElementById('totalIn').textContent = formatMoney(totalIn);
-    document.getElementById('totalOut').textContent = formatMoney(totalOut);
-    document.getElementById('totalBalance').textContent = formatMoney(totalIn - totalOut);
+    let totalInDisplay = 0;
+    let totalOutDisplay = 0;
+
+    transactions.forEach(t => {
+      const tCurrency = t.currency || 'THB'; // Support for old entries without currency
+      const amountInDisplay = convertCurrency(t.amount, tCurrency, currentCurrency);
+
+      if (t.type === 'in') totalInDisplay += amountInDisplay;
+      if (t.type === 'out') totalOutDisplay += amountInDisplay;
+    });
+
+    const balanceDisplay = totalInDisplay - totalOutDisplay;
+
+    document.getElementById('totalIn').textContent = formatMoney(totalInDisplay, currentCurrency);
+    document.getElementById('totalOut').textContent = formatMoney(totalOutDisplay, currentCurrency);
+    document.getElementById('totalBalance').textContent = formatMoney(balanceDisplay, currentCurrency);
+
+    // Render Home THB box
+    const balanceHome = convertCurrency(balanceDisplay, currentCurrency, HOME_CURRENCY);
+    const homeEl = document.getElementById('homeBalance');
+    homeEl.textContent = `≈ ${formatMoney(balanceHome, HOME_CURRENCY)} (สกุลหลัก)`;
+    homeEl.style.color = balanceHome < 0 ? 'var(--stamp-red)' : (balanceHome > 0 ? 'var(--stamp-green)' : 'var(--ink)');
   }
 
   function getFilteredSorted(){
@@ -1092,17 +1197,16 @@
 
     switch(sortOrder){
       case 'oldest':
-        // เรียงตามวันที่หรือเวลาที่สร้าง (createdAt)
         filtered.sort((a,b) => (a.date||'').localeCompare(b.date||'') || (a.createdAt || 0) - (b.createdAt || 0));
         break;
       case 'amount-high':
-        filtered.sort((a,b) => b.amount - a.amount);
+        // Compare amounts in a unified currency
+        filtered.sort((a,b) => convertCurrency(b.amount, b.currency||'THB', 'THB') - convertCurrency(a.amount, a.currency||'THB', 'THB'));
         break;
       case 'amount-low':
-        filtered.sort((a,b) => a.amount - b.amount);
+        filtered.sort((a,b) => convertCurrency(a.amount, a.currency||'THB', 'THB') - convertCurrency(b.amount, b.currency||'THB', 'THB'));
         break;
       default:
-        // ใหม่ล่าสุด
         filtered.sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.createdAt || 0) - (a.createdAt || 0));
     }
     return filtered;
@@ -1124,6 +1228,7 @@
     list.innerHTML = '';
     filtered.forEach(t => {
       const cat = findCategory(t.type, t.category);
+      const tCurrency = t.currency || 'THB';
       const line = document.createElement('div');
       line.className = 'receipt-line ' + t.type;
       line.innerHTML = `
@@ -1133,7 +1238,7 @@
           <div class="cat">${cat.label} · ${t.date}</div>
         </span>
         <span class="leader"></span>
-        <span class="amount">${t.type === 'in' ? '+' : '-'}${formatMoney(t.amount)}</span>
+        <span class="amount">${t.type === 'in' ? '+' : '-'}${formatMoney(t.amount, tCurrency)}</span>
         <span class="stamp ${t.type}">${t.type === 'in' ? 'In' : 'Out'}</span>
         <span class="line-actions">
           <button class="icon-btn edit-btn" title="Edit" aria-label="Edit ${escapeHtml(t.name)}">✎</button>
@@ -1160,7 +1265,9 @@
   function renderShelfSide(type, container){
     const totals = {};
     transactions.filter(t => t.type === type).forEach(t => {
-      totals[t.category] = (totals[t.category] || 0) + t.amount;
+      // Sum the shelf in the currently active display currency
+      const amountInDisplay = convertCurrency(t.amount, t.currency || 'THB', currentCurrency);
+      totals[t.category] = (totals[t.category] || 0) + amountInDisplay;
     });
     const entries = Object.entries(totals).sort((a,b) => b[1]-a[1]).slice(0,5);
 
@@ -1179,7 +1286,7 @@
       row.innerHTML = `
         <span class="emoji">${cat.icon}</span>
         <span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span>
-        <span class="amt">${formatMoney(amount)}</span>
+        <span class="amt">${formatMoney(amount, currentCurrency)}</span>
       `;
       container.appendChild(row);
     });
@@ -1197,10 +1304,10 @@
       showToast('Nothing to export yet.');
       return;
     }
-    const rows = [['Date','Name','Type','Category','Amount']];
+    const rows = [['Date','Name','Type','Category','Amount','Currency']];
     transactions.slice().sort((a,b) => (a.date||'').localeCompare(b.date||'')).forEach(t => {
       const cat = findCategory(t.type, t.category);
-      rows.push([t.date, t.name, t.type, cat.label, t.amount.toFixed(2)]);
+      rows.push([t.date, t.name, t.type, cat.label, t.amount.toFixed(2), t.currency || 'THB']);
     });
     const csv = rows.map(r => r.map(field => `"${String(field).replace(/"/g,'""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1215,9 +1322,9 @@
     showToast('CSV downloaded');
   });
 
-  // รันคำสั่งตั้งค่าเริ่มต้น
+  // Initialization
   populateCategorySelect();
-  setType('in');
+  setType('out');
 
 </script>
 </body>
